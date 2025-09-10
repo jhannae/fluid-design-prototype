@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="centered-content">
+      <div class="main-container">
+  <h1 class="main-heading"></h1>
+        <div class="main-body">
+          <h1 class="fluid-heading">Welcome Jhannae, how can I help?</h1>
+          <p class="fluid-body">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu consectetur consectetur, nisl nisi consectetur nisi, eu consectetur nisl nisi euismod nisi.
+          </p>
+        </div>
+        <div class="conversation-container">
+          <div class="user-chat-bubble-container" style="display:none;"></div>
+          <div class="ai-chat-response-container" style="display:none;"></div>
+        </div>
+        <div class="ai-input-wrapper">
+          <textarea
+            class="ai-input"
+            placeholder="Message Copilot"
+            aria-label="Message Copilot"
+            rows="2"
+          ></textarea>
+          <button class="ai-btn ai-btn-plus" aria-label="Add content">
+            <!-- Plus icon SVG -->
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="4" width="2" height="12" rx="1" fill="#888"/>
+              <rect x="4" y="9" width="12" height="2" rx="1" fill="#888"/>
+            </svg>
+          </button>
+          <button class="ai-btn ai-btn-mic" aria-label="Audio input">
+            <!-- Mic icon SVG -->
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="4" width="4" height="8" rx="2" fill="#888"/>
+              <rect x="7" y="12" width="6" height="2" rx="1" fill="#888"/>
+              <rect x="9" y="14" width="2" height="2" rx="1" fill="#888"/>
+            </svg>
+          </button>
+          <button class="ai-btn ai-btn-send" aria-label="Send message" style="display:none;">
+            <!-- Send icon SVG -->
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 17L17 10L3 3V8L13 10L3 12V17Z" fill="#0078D4"/>
+            </svg>
+          </button>
+        </div>
+        <div class="fluid-values-panel">
+          <div class="fluid-card">
+            <div class="fluid-card-heading"><span class="fluid-card-emoji">🖥️</span>Viewport width</div>
+            <div class="fluid-card-value">The viewport width is <span id="vw-value"></span>px</div>
+          </div>
+          <div class="fluid-card">
+            <div class="fluid-card-heading"><span class="fluid-card-emoji">👩‍🦲</span>Heading Font Size</div>
+            <div class="fluid-card-value">The heading font size is <span id="heading-size"></span>px</div>
+          </div>
+          <div class="fluid-card">
+            <div class="fluid-card-heading"><span class="fluid-card-emoji">🧍‍♂️</span>Body Font Size</div>
+            <div class="fluid-card-value">The body font size is <span id="body-size"></span>px</div>
+          </div>
+          <div class="fluid-card">
+            <div class="fluid-card-heading"><span class="fluid-card-emoji">📦</span>Input Box Height</div>
+            <div class="fluid-card-value">The input box height is <span id="input-height"></span>px</div>
+          </div>
+          <div class="fluid-card">
+            <div class="fluid-card-heading"><span class="fluid-card-emoji">⌨️</span>Input Text Size</div>
+            <div class="fluid-card-value">The input text size is <span id="input-text-size"></span>px</div>
+          </div>
+          <div class="fluid-card">
+            <div class="fluid-card-heading"><span class="fluid-card-emoji">📏</span>Input Box Padding</div>
+            <div class="fluid-card-value">The input box padding is <span id="input-padding"></span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

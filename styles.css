@@ -1,0 +1,529 @@
+/* Root font size for rem calculations (16px = 1rem) */
+:root {
+  /* Fluid horizontal padding: min 16px, max 40px */
+  --hpad-min: 1rem;      /* 16px */
+  --hpad-max: 2.5rem;    /* 40px */
+  --min-vw: 320;
+  --max-vw: 1440;
+
+  /* Harmonic scale: f0=16px, r=2, n=5 (max values) */
+  --scale16-step--1: 13.93px;
+  --scale16-step-0: 16.00px;
+  --scale16-step-1: 18.38px;
+  --scale16-step-2: 21.11px;
+  --scale16-step-3: 24.25px;
+  --scale16-step-4: 27.86px;
+  --scale16-step-5: 32.00px;
+
+  /* Harmonic scale: f0=14px, r=2, n=5 (min values) */
+  --scale14-step--1: 12.18px;
+  --scale14-step-0: 14.00px;
+  --scale14-step-1: 16.08px;
+  --scale14-step-2: 18.47px;
+  --scale14-step-3: 21.23px;
+  --scale14-step-4: 24.36px;
+  --scale14-step-5: 28.00px;
+
+  /* Heading */
+  --heading-min: 28px;
+  --heading-max: 32px;
+
+  /* Body */
+  --body-min: var(--scale14-step-0);      /* 14.00px */
+  --body-max: var(--scale16-step-0);      /* 16.00px */
+
+  /* Large Heading */
+  --large-heading-min: var(--scale14-step-5); /* 28.00px */
+  --large-heading-max: var(--scale16-step-5); /* 32.00px */
+
+  /* Small Text */
+  --small-text-min: var(--scale14-step--1);   /* 12.18px */
+  --small-text-max: var(--scale16-step--1);   /* 13.93px */
+
+  /* Subheading */
+  --subheading-min: var(--scale14-step-1);    /* 16.08px */
+  --subheading-max: var(--scale16-step-1);    /* 18.38px */
+
+  /* Card Heading */
+  --card-heading-min: var(--scale14-step-0);  /* 14.00px */
+  --card-heading-max: var(--scale16-step-0);  /* 16.00px */
+
+  /* Card Value */
+  --card-value-min: var(--scale14-step--1);   /* 12.18px */
+  --card-value-max: var(--scale16-step--1);   /* 13.93px */
+
+  /* Fluid vertical space between heading and body: min 24px, max 56px */
+  --vspace-min: 1.5rem;  /* 24px */
+  --vspace-max: 3.5rem;   /* 56px */
+
+  /* Fluid padding around content: min 4px, max 8px */
+  --pad-min: 0.25rem;     /* 4px */
+  --pad-max: 0.5rem;      /* 8px */
+
+  /* Fluid margin: min 8px, max 16px */
+  --margin-min: 0.5rem;   /* 8px */
+  --margin-max: 1rem;     /* 16px */
+
+  /* Radius: 24px (1.5rem) to 8px (0.5rem) */
+  --radius-min: 0.5rem;   /* 8px */
+  --radius-max: 1.5rem;   /* 24px */
+
+  /* AI Input Box Padding: min 4px, max 16px */
+  --ai-pad-min: 0.25rem; /* 4px */
+  --ai-pad-max: 1rem;    /* 16px */
+
+  /* Card styles */
+  --card-width: 14rem; /* 224px */
+  --card-height: 6.5rem; /* 104px */
+  --card-width-max: 17rem;   /* 272px */
+  --card-height-min: 2.5rem;  /* 40px */
+  --card-pad-min: 0.25rem; /* 4px */
+  --card-pad-max: 1rem;    /* 16px */
+  --card-heading-min: 0.75rem; /* 12px */
+  --card-heading-max: 1rem;    /* 16px */
+  --card-value-min: 0.75rem;   /* 12px */
+  --card-value-max: 0.875rem;  /* 14px */
+  --card-value-lh-min: 1rem;   /* 16px */
+  --card-value-lh-max: 1.25rem;/* 20px */
+  --card-radius-min: 0.75rem; /* 12px */
+  --card-radius-max: 1.5rem;  /* 24px */
+}
+
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f6fa;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.centered-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: clamp(var(--radius-min), 2vw, var(--radius-max));
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  /* Fluid horizontal and vertical padding */
+  padding: clamp(var(--pad-min), 1vw, var(--pad-max)) clamp(var(--hpad-min), 5vw, var(--hpad-max));
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  min-width: 17rem; /* 272px */
+  max-width: 100vw;
+  box-sizing: border-box;
+  transition: border-radius 0.2s, padding 0.2s, margin 0.2s;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.centered-content > * {
+  max-width: 44rem; /* 704px */
+  min-width: 17rem; /* 272px */
+  width: 100%;
+}
+
+.fluid-heading {
+  font-size: clamp(
+    var(--scale14-step-4),
+    calc((32 - 24.36) * ((100vw - 320px) / (1440 - 320)) + 24.36px),
+    32px
+  );
+  line-height: clamp(var(--heading-line-min), calc(3vw + 1.2rem), var(--heading-line-max));
+  margin: 0 0 clamp(var(--vspace-min), 2vw, var(--vspace-max)) 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.fluid-body {
+  font-size: clamp(
+    14px,
+  calc((16 - 14) * ((100vw - 320px) / (1440 - 320)) + 14px),
+    16px
+  );
+  line-height: clamp(var(--body-line-min), calc(1vw + 1rem), var(--body-line-max));
+  text-align: center;
+  margin: 0;
+  color: #333;
+}
+
+.slider-wrapper {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#viewport-slider {
+  width: 100%;
+}
+
+#vw-value {
+  font-weight: bold;
+}
+
+/* AI Input Box Styles */
+.ai-input-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  display: block;
+}
+
+.ai-input {
+  width: 100%;
+  display: block;
+  height: clamp(
+    80px,
+    calc((104 - 80) * ((100vw - 320px) / (1440 - 320)) + 80px),
+    104px
+  );
+  font-size: clamp(
+    14px,
+    calc((16 - 14) * ((100vw - 320px) / (1440 - 320)) + 14px),
+    16px
+  );
+  line-height: clamp(var(--body-line-min), 1vw + 1rem, var(--body-line-max));
+  border-radius: 1.5rem; /* 24px */
+  border: 2px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-image: linear-gradient(white, white), linear-gradient(90deg, #F0F0F0 0%, #EBEBEB 100%);
+  padding: clamp(
+    12px,
+    calc((16 - 12) * ((100vw - 320px) / (1440 - 320)) + 12px),
+    16px
+  );
+  padding-top: clamp(
+    12px,
+    calc((16 - 12) * ((100vw - 320px) / (1440 - 320)) + 12px),
+    16px
+  );
+  padding-bottom: clamp(
+    12px,
+    calc((16 - 12) * ((100vw - 320px) / (1440 - 320)) + 12px),
+    16px
+  );
+  padding-right: 72px; /* Enough space for both icons plus spacing */
+  box-sizing: border-box;
+  outline: none;
+  color: #222;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  vertical-align: top;
+  text-align: left;
+  resize: none;
+}
+
+.ai-input:focus {
+  box-shadow: 0 0 0 2px #C7D1F4;
+}
+
+.ai-input::placeholder {
+  text-align: left;
+  vertical-align: top;
+  opacity: 0.7;
+}
+
+.ai-btn {
+  position: absolute;
+  bottom: 12px;
+  top: auto;
+  transform: none;
+  z-index: 2;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.ai-btn-plus {
+  left: 12px;
+}
+
+.ai-btn-mic {
+  right: 16px;
+}
+
+.ai-btn-send {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  width: 2.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.ai-btn:hover {
+  background: #f0f0f0;
+}
+
+.ai-btn svg {
+  display: block;
+}
+
+.fluid-values-panel {
+  width: 100%;
+  max-width: 100vw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: clamp(12px, 3vw, 24px);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.fluid-card {
+  width: 100%;
+  max-width: 100vw;
+  min-width: var(--card-width-min);
+  min-height: var(--card-height-min);
+  height: clamp(var(--card-height-min), 4vw, var(--card-height-max));
+  background: #fff;
+  border-radius: clamp(var(--card-radius-min), 2vw, var(--card-radius-max));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: clamp(var(--card-pad-min), 2vw, var(--card-pad-max));
+  box-sizing: border-box;
+  transition: padding 0.2s, border-radius 0.2s, box-shadow 0.2s, background 0.2s, transform 0.2s;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+.fluid-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+  background: #f5f8ff;
+  transform: scale(1.03);
+}
+
+.fluid-card-heading {
+  font-size: clamp(var(--card-heading-min), 1vw + 0.5rem, var(--card-heading-max));
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+  align-self: flex-start;
+}
+
+.fluid-card-value {
+  font-size: clamp(var(--card-value-min), 0.5vw + 0.5rem, var(--card-value-max));
+  line-height: clamp(var(--card-value-lh-min), 1vw + 0.5rem, var(--card-value-lh-max));
+  color: #444;
+  font-weight: 400;
+  align-self: flex-start;
+}
+
+.fluid-card-emoji {
+  font-size: 1em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .fluid-card-heading {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .fluid-values-panel {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .fluid-card-heading {
+    display: none;
+  }
+  .fluid-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .fluid-values-panel {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 100vw;
+  }
+  .fluid-card {
+    width: 100%;
+    max-width: 100vw;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .fluid-card-heading {
+    display: none;
+  }
+}
+
+/* User chat message bubble card */
+.user-chat-bubble {
+  background: #f5f5f5;
+  color: #222;
+  border-radius: var(--radius-fluid, 1.5rem);
+  padding-top: clamp(8px, 2vw, 8px);
+  padding-bottom: clamp(8px, 2vw, 8px);
+  padding-left: clamp(16px, 4vw, 24px);
+  padding-right: clamp(16px, 4vw, 24px);
+  font-size: clamp(var(--body-min), 1vw + 0.5rem, var(--body-max));
+  line-height: clamp(1.25rem, 2vw, 1.5rem); /* 20px to 24px */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  max-width: 70%;
+  margin: 0.5rem 0 0.5rem auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  word-break: break-word;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+/* Position user chat bubble at top right of container */
+.user-chat-bubble-container {
+  top: 2rem;
+  right: 2rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: auto;
+  margin-top: clamp(24px, 4vw, 32px);
+  margin-bottom: clamp(24px, 4vw, 32px);
+}
+
+/* Hide main heading/body when chat is active */
+.hide {
+  display: none !important;
+}
+
+/* Keep input at bottom center */
+.input-bottom-center {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100vw;
+  max-width: 700px;
+  z-index: 20;
+  padding-bottom: clamp(var(--pad-min), 1vw, var(--pad-max));
+  border-bottom-left-radius: clamp(var(--radius-min), 2vw, var(--radius-max));
+  border-bottom-right-radius: clamp(var(--radius-min), 2vw, var(--radius-max));
+}
+
+@media (max-width: 700px) {
+  .input-bottom-center {
+    width: 100vw;
+    max-width: 100vw;
+    left: 0;
+    transform: none;
+    border-radius: 0;
+  }
+}
+
+/* Ensure container is relative for absolute children */
+.main-container {
+  position: relative;
+  min-height: 80vh;
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Center align main content elements */
+.main-heading,
+.main-body,
+.ai-input-wrapper,
+.fluid-values-panel {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ai-chat-response-container {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ai-chat-response {
+  width: 100%;
+  background: none;
+  color: #222;
+  font-size: clamp(var(--body-min), 1vw + 0.5rem, var(--body-max));
+  line-height: clamp(1.25rem, 2vw, 1.75rem); /* 20px to 28px */
+  padding: clamp(var(--card-pad-min), 2vw, var(--card-pad-max));
+  box-sizing: border-box;
+  border-radius: clamp(var(--card-radius-min), 2vw, var(--card-radius-max));
+  /* No box-shadow or border for AI response */
+}
+
+.ai-response-heading {
+  font-size: clamp(
+    16px,
+    calc((20 - 16) * ((100vw - 320px) / (1440 - 320)) + 16px),
+    20px
+  );
+  font-weight: 700;
+  margin-bottom: 0.25em;
+  line-height: clamp(1.5rem, 2vw, 1.75rem); /* 24px to 28px */
+  display: block;
+}
+
+.ai-response-subheading {
+  font-size: clamp(
+    14px,
+    calc((18 - 14) * ((100vw - 320px) / (1440 - 320)) + 14px),
+    18px
+  );
+  font-weight: 600;
+  margin-bottom: 0.15em;
+  line-height: clamp(1.25rem, 2vw, 1.5rem); /* 20px to 24px */
+  display: block;
+}
+
+.ai-response-copilot-label {
+  font-size: clamp(var(--body-min), 1vw + 0.5rem, var(--body-max));
+  font-weight: 600;
+  display: inline;
+  margin-right: 0.5em;
+  line-height: clamp(1.25rem, 2vw, 1.375rem); /* 20px to 22px */
+}
+
+.conversation-container {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0 auto;
+}
